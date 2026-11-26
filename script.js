@@ -51,7 +51,7 @@
 
   async function initGuest() {
     try {
-      const response = await fetch(buildApiUrl(SHEET_NAME, { limit: 1000 }));
+      const response = await fetch(buildApiUrl(`${SHEET_NAME}/${guestId}`, { limit: 1000 }));
       if (!response.ok) throw new Error('Error al conectar con la base de datos');
       const data = await response.json();
       const rows = data.results || (Array.isArray(data) ? data : []);
