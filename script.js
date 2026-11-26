@@ -54,10 +54,11 @@
       const response = await fetch(buildApiUrl(`${SHEET_NAME}/${guestId}`, { limit: 1000 }));
       if (!response.ok) throw new Error('Error al conectar con la base de datos');
       const data = await response.json();
-      const rows = data.results || (Array.isArray(data) ? data : []);
+      const rows = data.results || (Array.isArray(data) ? [data] : []);
 
       guestData = rows.find(r => String(r.id).trim().toLowerCase() === guestId.toLowerCase());
-
+      console.log(guesData);
+      
       if (!guestData) {
         $('#error-msg').textContent = 'No encontramos tu invitación con el ID proporcionado. Por favor contacta a los novios.';
         document.documentElement.classList.add('invalid');
